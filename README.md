@@ -1,36 +1,36 @@
-# network-threat-hunter
-Network traffic analysis and threat detection tool using behavioral analysis, anomaly detection, and MITRE ATT&amp;CK mapping.
 network-threat-hunter/
 │
+├── cmd/
+│   └── main.py                  # CLI entry point (product interface)
+│
 ├── core/
-│   ├── analyzer.py
+│   ├── pipeline.py             # orchestration engine
+│   ├── loader.py              # input ingestion layer
+│   ├── processor.py           # normalization + parsing
 │
-├── modules/
-│   ├── anomaly.py
-│   ├── behavioral.py
+├── engine/
+│   ├── anomaly_engine.py      # anomaly detection logic
+│   ├── behavioral_engine.py   # behavioral profiling
+│   ├── scoring_engine.py      # threat scoring system
 │
-├── examples/
-│   ├── sample.txt
+├── intel/
+│   ├── rules.py               # detection rules
+│   ├── signatures.py          # known patterns (C2, exfil, etc.)
 │
-├── main.py
+├── output/
+│   ├── formatter.py           # JSON / CLI output formatting
+│
+├── data/
+│   ├── samples/               # test inputs
+│
+├── configs/
+│   ├── settings.json          # thresholds, configs
+│
+├── logs/
+│   ├── engine.log             # runtime logs (optional)
+│
 ├── requirements.txt
-└── README.md            def load_data(file_path):
-    with open(file_path, "r") as f:
-        data = f.readlines()
-    return data
-    modules/anomaly.py
-    def detect_anomalies(data):
-    suspicious = []
-    for line in data:
-        if "suspicious" in line.lower():
-            suspicious.append(line.strip())
-    return suspicious
-    modules/behavioral.py
-    def analyze_behavior(data):
-    return {
-        "total_lines": len(data),
-        "note": "basic behavioral overview"
-    }
+└── README.md
     main.py
     import sys
 from core.analyzer import load_data
